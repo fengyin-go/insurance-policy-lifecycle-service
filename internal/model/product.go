@@ -97,9 +97,9 @@ func (p *Product) CategoryName() string {
 }
 
 type ProductFilter struct {
-	Category string
-	Status   string
-	Keyword  string
+	Category   string
+	Status     string
+	Keyword    string
 	MinPremium int64
 	MaxPremium int64
 }
