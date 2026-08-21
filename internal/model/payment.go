@@ -73,9 +73,9 @@ func (p *Payment) IsSuccess() bool {
 }
 
 type PaymentFilter struct {
-	PolicyID string
-	Status   string
-	Method   string
+	PolicyID   string
+	Status     string
+	Method     string
 	PayDateGte string
 	PayDateLte string
 }

@@ -43,12 +43,12 @@ func (s *Server) createClaim(w http.ResponseWriter, r *http.Request) {
 func (s *Server) listClaims(w http.ResponseWriter, r *http.Request) {
 	pp := httpx.ParsePagination(r, 20, s.maxPageSize())
 	filter := model.ClaimFilter{
-		PolicyID:  r.URL.Query().Get("policy_id"),
+		PolicyID:   r.URL.Query().Get("policy_id"),
 		CustomerID: r.URL.Query().Get("customer_id"),
-		Status:    r.URL.Query().Get("status"),
-		Keyword:   r.URL.Query().Get("keyword"),
-		AmountGte: parseInt64(r.URL.Query().Get("amount_gte")),
-		AmountLte: parseInt64(r.URL.Query().Get("amount_lte")),
+		Status:     r.URL.Query().Get("status"),
+		Keyword:    r.URL.Query().Get("keyword"),
+		AmountGte:  parseInt64(r.URL.Query().Get("amount_gte")),
+		AmountLte:  parseInt64(r.URL.Query().Get("amount_lte")),
 	}
 	items, total, err := s.svc.ListClaims(filter, pp.Page, pp.Size)
 	if err != nil {

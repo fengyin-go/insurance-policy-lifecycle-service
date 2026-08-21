@@ -18,17 +18,17 @@ const (
 )
 
 type Customer struct {
-	ID          string    `json:"id"`
-	Name        string    `json:"name"`
-	IDCard      string    `json:"id_card"`
-	Phone       string    `json:"phone"`
-	Email       string    `json:"email"`
-	Gender      string    `json:"gender"`
-	BirthDate   string    `json:"birth_date"`
-	Address     string    `json:"address"`
-	Occupation  string    `json:"occupation"`
-	CreatedAt   time.Time `json:"created_at"`
-	UpdatedAt   time.Time `json:"updated_at"`
+	ID         string    `json:"id"`
+	Name       string    `json:"name"`
+	IDCard     string    `json:"id_card"`
+	Phone      string    `json:"phone"`
+	Email      string    `json:"email"`
+	Gender     string    `json:"gender"`
+	BirthDate  string    `json:"birth_date"`
+	Address    string    `json:"address"`
+	Occupation string    `json:"occupation"`
+	CreatedAt  time.Time `json:"created_at"`
+	UpdatedAt  time.Time `json:"updated_at"`
 }
 
 func (c *Customer) Validate() error {
