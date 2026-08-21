@@ -1,18 +1,17 @@
 package service
 
-import "fmt"
+// Effects 记录佣金发放的副作用。同一 jobID 只发放一次，避免"首次失败、重试成功"时钱付两遍。
+type Effects struct{ paid map[string]bool }
 
-type Effects struct{ calls map[string]int }
+func NewEffects() *Effects { return &Effects{paid: map[string]bool{}} }
 
-func NewEffects() *Effects { return &Effects{calls: map[string]int{}} }
+// Trigger 执行佣金发放。同一 jobID 首次调用记录发放，后续重试（任意 attempt）视为幂等空操作。
 func (e *Effects) Trigger(jobID string, attempt int) {
-	key := fmt.Sprintf("%s-%d", jobID, attempt)
-	e.calls[key]++
-}
-func (e *Effects) Total() int {
-	total := 0
-	for _, count := range e.calls {
-		total += count
+	if e.paid[jobID] {
+		return
 	}
-	return total
+	e.paid[jobID] = true
 }
+
+// Total 返回已发放的佣金笔数（按 jobID 去重）。
+func (e *Effects) Total() int { return len(e.paid) }
