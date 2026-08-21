@@ -5,20 +5,20 @@ import (
 )
 
 const (
-	CommissionStatusPending = "pending"
-	CommissionStatusSettled = "settled"
+	CommissionStatusPending   = "pending"
+	CommissionStatusSettled   = "settled"
 	CommissionStatusCancelled = "cancelled"
 )
 
 type Commission struct {
-	ID        string    `json:"id"`
-	AgentID   string    `json:"agent_id"`
-	PolicyID  string    `json:"policy_id"`
-	Amount    int64     `json:"amount"`
-	Status    string    `json:"status"`
+	ID        string     `json:"id"`
+	AgentID   string     `json:"agent_id"`
+	PolicyID  string     `json:"policy_id"`
+	Amount    int64      `json:"amount"`
+	Status    string     `json:"status"`
 	SettledAt *time.Time `json:"settled_at,omitempty"`
-	CreatedAt time.Time `json:"created_at"`
-	UpdatedAt time.Time `json:"updated_at"`
+	CreatedAt time.Time  `json:"created_at"`
+	UpdatedAt time.Time  `json:"updated_at"`
 }
 
 func (c *Commission) Validate() error {
